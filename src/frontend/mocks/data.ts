@@ -29,12 +29,13 @@ export function seed():DemoDB {
    if(config.fields.some(f=>f.key==='registration')) record.registration='ETU-'+String(26001+i);
    if(config.key==='students') {record.sex=i%2===0?'Féminin':'Masculin';record.phone='+243 '+['810','820','830','840'][i%4]+' '+String(100000+i).padStart(6,'0');}
    if(config.key==='subscriptions') {record.currency='CDF';record.amount=(i+1)*2500;}
+   if(config.key==='transactions') record.currency='CDF';
    if(config.key==='prelevements') {
     const examples=[
      {date:'2026-11-11 05:25:57',generatedId:'STDTAC20240111076',reference:'APBXLO380581',cardNumber:'MPTAC085jejsva250489',name:'NKIDIAKA LUKIELO Papson',operator:'MPESA',phone:'24381919014',amount:21.5,status:'À valider'},
      {date:'2026-11-11 09:08:09',generatedId:'STDTAC202401110970',reference:'LZLGG3801000',cardNumber:'MPTAC021wcrwzl080101',name:'Mulemba Onda Best',operator:'MPESA',phone:'24383393820',amount:41.5,status:'Validé'},
     ];
-    Object.assign(record,examples[i%examples.length],{module:'etudiant'});
+    Object.assign(record,examples[i%examples.length],{module:'etudiant',currency:'CDF'});
    }
    if(config.key==='entities') record.name=['TAC-Inter Urbain','TAC-Kelasi','TAC-Étudiant','Direction Kinshasa','Direction Katanga'][i];
    if(config.key==='provinces') record.name=['Kinshasa','Kongo-Central','Haut-Katanga','Nord-Kivu','Sud-Kivu'][i];
@@ -77,7 +78,13 @@ export function loadDB():DemoDB {
     }
    }
    for(const row of loaded.records.subscriptions){
-    if(row.currency!=='CDF'){row.currency='CDF';normalized=true;}
+    if(row.currency!=='CDF'&&row.currency!=='USD'){row.currency='CDF';normalized=true;}
+   }
+   for(const row of loaded.records.transactions){
+    if(row.currency!=='CDF'&&row.currency!=='USD'){row.currency='CDF';normalized=true;}
+   }
+   for(const row of loaded.records.prelevements){
+    if(row.currency!=='CDF'&&row.currency!=='USD'){row.currency='CDF';normalized=true;}
    }
    loaded.sessions??={};
    loaded.challenges??={};

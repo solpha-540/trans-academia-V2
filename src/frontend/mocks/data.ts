@@ -80,6 +80,9 @@ export function loadDB():DemoDB {
    for(const row of loaded.records.subscriptions){
     if(row.currency!=='CDF'&&row.currency!=='USD'){row.currency='CDF';normalized=true;}
    }
+   for(const [index,row] of loaded.records.cards.entries()){
+    if(!row.printStatus){row.printStatus=index%2===0?'À imprimer':'Imprimée';normalized=true;}
+   }
    for(const row of loaded.records.transactions){
     if(row.currency!=='CDF'&&row.currency!=='USD'){row.currency='CDF';normalized=true;}
    }
